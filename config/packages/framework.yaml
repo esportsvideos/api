@@ -1,0 +1,14 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    session: true
+    # Trust Traefik (direct upstream) so X-Forwarded-* are honored.
+    # X-Forwarded-Prefix (set by Traefik StripPrefix /api) makes Symfony
+    # prepend /api to every generated URL: path(), asset(), redirects, profiler.
+    trusted_proxies: 'REMOTE_ADDR'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port', 'x-forwarded-prefix']
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file
