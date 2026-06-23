@@ -51,7 +51,7 @@ logs: ## Follow php container logs (since 1s)
 bash: sh ## Alias for sh
 up: start ## Alias for up
 
-install: pull compose.override.yaml network start vendor ## Install the project
+install: compose.override.yaml network start vendor ## Install the project
 
 .PHONY: network build start start-all stop down down-clean pull sh logs bash up install
 
