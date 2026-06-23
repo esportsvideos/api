@@ -16,7 +16,7 @@ services:
             - esv
 
     php:
-        image: ghcr.io/esportsvideos/php:dev
+        image: ghcr.io/esportsvideos/php:8.5.7-20260623-r1-dev
         depends_on:
             postgres:
                 condition: service_healthy
