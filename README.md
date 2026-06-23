@@ -38,8 +38,8 @@ Head over to the ~~full~~ documentation:
 
 👉 [docs/README.md](docs/README.md)
 
-License
--------
+📄 License
+----------
 
 This project is under the MIT license. See the complete
 license [in the bundle](LICENSE)
