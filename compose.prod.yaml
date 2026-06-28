@@ -1,0 +1,35 @@
+services:
+    php-production:
+        build:
+            context: .
+            dockerfile: docker/Dockerfile
+            target: php
+            args:
+                COMPOSE_PHP_IMAGE: ${COMPOSE_PHP_IMAGE}
+                COMPOSE_NGINX_IMAGE: ${COMPOSE_NGINX_IMAGE}
+        networks:
+            - esv
+
+    nginx-production:
+        build:
+            context: .
+            dockerfile: docker/Dockerfile
+            target: nginx
+            args:
+                COMPOSE_PHP_IMAGE: ${COMPOSE_PHP_IMAGE}
+                COMPOSE_NGINX_IMAGE: ${COMPOSE_NGINX_IMAGE}
+        depends_on:
+            - php-production
+        environment:
+            - PHP_FPM_HOST=php-production
+        labels:
+            - "traefik.enable=true"
+            - "traefik.http.routers.nginx-production.rule=Host(`www.esv.localhost`) && PathPrefix(`/api-prod`)"
+            - "traefik.http.routers.nginx-production.middlewares=api-strip"
+            - "traefik.http.middlewares.api-strip-prod.stripprefix.prefixes=/api-prod"
+        networks:
+            - esv
+
+networks:
+    esv:
+        external: true

@@ -4,11 +4,14 @@ DOCKER_COMPOSE_ALL=docker compose --profile all
 DOCKER_PHP_CONTAINER=php
 EXEC_PHP=$(DOCKER_COMPOSE) exec --user=www-data -T $(DOCKER_PHP_CONTAINER)
 EXEC_PHP_WITH_TTY=$(DOCKER_COMPOSE) exec --user=www-data $(DOCKER_PHP_CONTAINER)
-RUN_NO_DEPS=$(DOCKER_COMPOSE) run --rm --no-deps
 CONSOLE=$(EXEC_PHP_WITH_TTY) bin/console
 COMPOSER=$(EXEC_PHP) composer
 PHP_CS_FIXER=$(DOCKER_COMPOSE_TOOLS) run --rm php-cs-fixer
 PHPSTAN=$(DOCKER_COMPOSE_TOOLS) run --rm phpstan
+
+prod-%: DOCKER_COMPOSE=docker compose -f compose.prod.yaml
+prod-%: DOCKER_COMPOSE_TOOLS=$(DOCKER_COMPOSE)
+prod-%: DOCKER_PHP_CONTAINER=php-production
 
 ##
 ###--------------#
@@ -18,13 +21,10 @@ PHPSTAN=$(DOCKER_COMPOSE_TOOLS) run --rm phpstan
 network: ## Create the esv network if it does not exist
 	docker network inspect esv >/dev/null 2>&1 || docker network create esv
 
-build: ## Build all images
-	$(DOCKER_COMPOSE) build
-
 start: ## Start all containers
 	$(DOCKER_COMPOSE) up -d
 
-start-tools: ## Create and start containers from all profiles
+start-tools: ## Create and start containers from the tools profile
 	$(DOCKER_COMPOSE_TOOLS) up -d
 
 start-all: ## Create and start containers from all profiles
@@ -53,7 +53,16 @@ up: start ## Alias for up
 
 install: compose.override.yaml network start vendor ## Install the project
 
-.PHONY: network build start start-all stop down down-clean pull sh logs bash up install
+prod-build: ## Build all production images
+	$(DOCKER_COMPOSE) build
+
+prod-start: start ## Start all production containers
+prod-sh: sh ## Connect to production php container
+prod-logs: logs ## Follow production php container logs (since 1s)
+prod-down: down ## Stop and remove production containers and networks
+
+.PHONY: network start start-all stop down down-clean pull sh logs bash up install
+.PHONY: prod-build prod-start prod-sh prod-logs prod-down
 
 ##
 ###-----------------#

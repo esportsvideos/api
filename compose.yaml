@@ -16,7 +16,7 @@ services:
             - esv
 
     php:
-        image: ghcr.io/esportsvideos/php:8.5.7-20260623-r1-dev
+        image: ${COMPOSE_PHP_IMAGE}-dev
         depends_on:
             postgres:
                 condition: service_healthy
@@ -30,11 +30,11 @@ services:
             - esv
 
     nginx:
-        image: nginx:1.28.2-alpine
+        image: ${COMPOSE_NGINX_IMAGE}
         depends_on:
             - php
         volumes:
-            - "./docker/nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf"
+            - "./docker/nginx/templates/default.conf.template:/etc/nginx/templates/default.conf.template"
             - "./public:/var/www/public"
         labels:
             - "traefik.enable=true"
