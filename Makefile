@@ -51,7 +51,7 @@ logs: ## Follow php container logs (since 1s)
 bash: sh ## Alias for sh
 up: start ## Alias for up
 
-install: compose.override.yaml network start vendor ## Install the project
+install: compose.override.yaml network start vendor db-schema-force db-fixtures ## Install the project
 
 prod-build: ## Build all production images
 	$(DOCKER_COMPOSE) build
@@ -63,6 +63,55 @@ prod-down: down ## Stop and remove production containers and networks
 
 .PHONY: network start start-all stop down down-clean pull sh logs bash up install
 .PHONY: prod-build prod-start prod-sh prod-logs prod-down
+
+##
+###----------------#
+###    Doctrine    #
+###----------------#
+##
+
+db-create: ## Creates the configured database.
+	$(CONSOLE) doctrine:database:create --if-not-exists
+
+db-drop: ## Drops the configured database
+	$(CONSOLE) doctrine:database:drop --force --if-exists
+
+db-reset: db-drop db-create ## Reset database
+
+db-reset-full: db-reset db-schema-force db-fixtures ## Reset database, reload schema and fixtures
+
+db-migrate: ## Execute a migration to the latest available version.
+	$(CONSOLE) doctrine:migrations:migrate --allow-no-migration --no-interaction --all-or-nothing
+
+db-validate: ## Validate the doctrine ORM mapping
+	$(CONSOLE) doctrine:schema:validate
+
+db-schema: ## Dumps the SQL needed to update the database schema to match the current mapping metadata.
+	$(CONSOLE) doctrine:schema:update --dump-sql
+
+db-schema-force: ## Executes the SQL needed to update the database schema to match the current mapping metadata.
+	$(CONSOLE) doctrine:schema:update --force
+
+db-diff: ## Creates a new migration based on database changes
+	$(CONSOLE) make:migration
+
+db-update: db-diff db-migrate ## Execute db-diff & db-migrate
+
+db-fixtures: ## Load data fixtures to your database
+	$(CONSOLE) foundry:load-fixtures main --no-interaction
+
+fixtures: db-fixtures ## Alias for db-fixtures
+
+LAST_MIGRATION := $(shell ls -t migrations/ | head -n 1 | sed 's/\.php$$//' | sed 's/^/DoctrineMigrations\\\\/')
+
+db-execute-up: ## Execute the latest migration versions up manually.
+	$(CONSOLE) doctrine:migrations:execute --up --no-interaction "${LAST_MIGRATION}"
+
+db-execute-down: ## Execute the latest migration versions down manually.
+	$(CONSOLE) doctrine:migrations:execute --down --no-interaction "${LAST_MIGRATION}"
+
+.PHONY: db-create db-drop db-reset db-migrate db-validate db-schema db-schema-force db-diff db-update
+.PHONY: db-fixtures fixtures db-execute-up db-execute-down db-reset-full
 
 ##
 ###-----------------#
@@ -105,7 +154,12 @@ composer-validate: ## Validates composer.json and composer.lock.
 composer-update: ## Upgrades your dependencies to the latest version according to composer.json, and updates the composer.lock file
 	$(COMPOSER) update
 
-.PHONY: composer-validate composer-update
+composer-audit: ## Checks for security vulnerability advisories for installed packages
+	$(COMPOSER) audit
+
+audit: composer-audit ## alias for composer-audit
+
+.PHONY: composer-validate composer-update composer-audit audit
 
 ##
 ###----------------------------#

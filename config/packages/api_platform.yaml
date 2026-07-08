@@ -1,0 +1,7 @@
+api_platform:
+    title: Esports Videos
+    version: beta
+    defaults:
+        stateless: true
+        cache_headers:
+            vary: ['Content-Type', 'Authorization', 'Origin']

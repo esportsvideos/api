@@ -1,0 +1,10 @@
+when@dev: &dev
+    zenstruck_foundry:
+        make_factory:
+            default_namespace: 'App\DataFixtures\Factory'
+        make_story:
+            default_namespace: 'App\DataFixtures\Story'
+        persistence:
+            flush_once: true
+
+when@test: *dev

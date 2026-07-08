@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App;
 
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
@@ -11,6 +13,8 @@ class Kernel extends BaseKernel
 
     /**
      * @return list<string> An array of allowed values for APP_ENV
+     *
+     * @phpstan-ignore method.unused (called by KernelTrait::getAllowedEnvs() via override)
      */
     private function getAllowedEnvs(): array
     {

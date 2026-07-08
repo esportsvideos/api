@@ -6,6 +6,11 @@ framework:
     # prepend /api to every generated URL: path(), asset(), redirects, profiler.
     trusted_proxies: 'REMOTE_ADDR'
     trusted_headers: ['x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port', 'x-forwarded-prefix']
+    # Render every Symfony UID (Ulid) as RFC 4122 (UUID form) instead of the
+    # default Crockford base32, so serialized fields and IRIs stay consistent.
+    serializer:
+        default_context:
+            uid_normalization_format: rfc4122
 
 when@test:
     framework:
