@@ -7,3 +7,12 @@ services:
 
     App\:
         resource: '../src/'
+
+when@dev:
+    services:
+        _defaults:
+            autowire: true
+            autoconfigure: true
+
+        App\DataFixtures\:
+            resource: '../fixtures/'
