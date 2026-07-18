@@ -186,7 +186,7 @@ cc-rm: ## Clear cache by rm -rf
 	rm -rf var/cache
 
 profiler: ## Open profiler in browser
-	@open http://api.random8.localhost/_profiler/latest > /dev/null 2>&1
+	@open http://www.esv.localhost/api/_profiler/latest > /dev/null 2>&1
 
 .PHONY: cc cc-rm profiler
 
