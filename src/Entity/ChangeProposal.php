@@ -14,6 +14,7 @@ use App\Entity\Traits\IdentifiableTrait;
 use App\Entity\Traits\TimestampableTrait;
 use App\Entity\Traits\UlidTrait;
 use App\Enum\ChangeProposalAction;
+use App\Enum\ChangeProposalEntityType;
 use App\Enum\ChangeProposalStatus;
 use App\Repository\ChangeProposalRepository;
 use Doctrine\ORM\Mapping as ORM;
@@ -38,10 +39,6 @@ class ChangeProposal implements IdentifiableInterface, UlidableInterface, Timest
     use UlidTrait;
     use TimestampableTrait;
 
-    /**
-     * Contributor. Set to NULL on user deletion (RGPD); the proposal is kept
-     * for audit/history.
-     */
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     #[Groups(['change_proposal:read'])]
@@ -51,9 +48,9 @@ class ChangeProposal implements IdentifiableInterface, UlidableInterface, Timest
     #[Groups(['change_proposal:read'])]
     private ?ChangeProposalAction $action = null;
 
-    #[ORM\Column(length: 100)]
+    #[ORM\Column(length: 20, enumType: ChangeProposalEntityType::class)]
     #[Groups(['change_proposal:read'])]
-    private ?string $entityType = null;
+    private ?ChangeProposalEntityType $entityType = null;
 
     /**
      * Public ULID (RFC 4122 string) of the target entity. Null for a create
@@ -115,12 +112,12 @@ class ChangeProposal implements IdentifiableInterface, UlidableInterface, Timest
         return $this;
     }
 
-    public function getEntityType(): ?string
+    public function getEntityType(): ?ChangeProposalEntityType
     {
         return $this->entityType;
     }
 
-    public function setEntityType(string $entityType): static
+    public function setEntityType(ChangeProposalEntityType $entityType): static
     {
         $this->entityType = $entityType;
 
