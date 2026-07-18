@@ -119,11 +119,9 @@ class Music implements IdentifiableInterface, UlidableInterface, TimestampableIn
 
     public function removeVideoMusic(VideoMusic $videoMusic): static
     {
-        if ($this->videoMusics->removeElement($videoMusic)) {
+        if ($this->videoMusics->removeElement($videoMusic) && $videoMusic->getMusic() === $this) {
             // keep the owning side in sync
-            if ($videoMusic->getMusic() === $this) {
-                $videoMusic->setMusic(null);
-            }
+            $videoMusic->setMusic(null);
         }
 
         return $this;

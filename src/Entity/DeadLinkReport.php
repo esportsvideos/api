@@ -37,7 +37,7 @@ class DeadLinkReport implements IdentifiableInterface, UlidableInterface, Timest
     use TimestampableTrait;
 
     /**
-     * Reporter. Set to NULL on user deletion (RGPD); the report is kept for
+     * Reporter. Set to NULL on user deletion; the report is kept for
      * moderation history.
      */
     #[ORM\ManyToOne(targetEntity: User::class)]

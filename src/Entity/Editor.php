@@ -52,7 +52,7 @@ class Editor implements IdentifiableInterface, UlidableInterface, TimestampableI
     private ?string $lastname = null;
 
     #[ORM\OneToOne(targetEntity: User::class)]
-    #[ORM\JoinColumn(nullable: true, unique: true, onDelete: 'SET NULL')]
+    #[ORM\JoinColumn(unique: true, nullable: true, onDelete: 'SET NULL')]
     #[Groups(['editor:read'])]
     private ?User $user = null;
 

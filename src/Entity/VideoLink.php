@@ -60,7 +60,7 @@ class VideoLink implements IdentifiableInterface, UlidableInterface, Timestampab
     /**
      * Direct-download only (null for streaming links).
      */
-    #[ORM\Column(type: 'string', length: 10, enumType: VideoQuality::class, nullable: true)]
+    #[ORM\Column(type: 'string', length: 10, nullable: true, enumType: VideoQuality::class)]
     #[Groups(['video_link:read'])]
     private ?VideoQuality $quality = null;
 
@@ -75,7 +75,7 @@ class VideoLink implements IdentifiableInterface, UlidableInterface, Timestampab
     /**
      * Direct-download only (null for streaming links).
      */
-    #[ORM\Column(type: 'string', length: 10, enumType: VideoFormat::class, nullable: true)]
+    #[ORM\Column(type: 'string', length: 10, nullable: true, enumType: VideoFormat::class)]
     #[Groups(['video_link:read'])]
     private ?VideoFormat $format = null;
 

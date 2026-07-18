@@ -40,7 +40,7 @@ class VideoComment implements IdentifiableInterface, UlidableInterface, Timestam
     private ?Video $video = null;
 
     /**
-     * Author. Set to NULL when the user is deleted (RGPD anonymisation); the
+     * Author. Set to NULL when the user is deleted; the
      * comment survives and the front renders it as "deleted user".
      */
     #[ORM\ManyToOne(targetEntity: User::class)]
