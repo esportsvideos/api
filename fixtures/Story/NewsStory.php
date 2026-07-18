@@ -8,10 +8,11 @@ use App\DataFixtures\Factory\NewsCategoryFactory;
 use App\DataFixtures\Factory\NewsCommentFactory;
 use App\DataFixtures\Factory\NewsFactory;
 use App\DataFixtures\Factory\UserFactory;
-use App\Entity\News;
+use App\DataFixtures\Story\Traits\PinsUlid;
+use App\Entity\NewsCategory;
 use App\Entity\NewsComment;
+use App\Entity\User;
 use App\Enum\NewsStatus;
-use Symfony\Component\Uid\Ulid;
 use Zenstruck\Foundry\Attribute\AsFixture;
 use Zenstruck\Foundry\Story;
 
@@ -26,6 +27,8 @@ use function Zenstruck\Foundry\faker;
 #[AsFixture(name: 'news')]
 final class NewsStory extends Story
 {
+    use PinsUlid;
+
     // "Perfect" published news, with 5 comments.
     public const string NEWS_PERFECT_ULID = '019f3400-3e1c-986a-7b65-cbe3e5ccaa95';
     public const string NEWS_PERFECT_SLUG = 'news-perfect';
@@ -82,10 +85,15 @@ final class NewsStory extends Story
     public const string NEWS_LONG_COMMENT_ULID = '019f3419-6259-5e54-573c-2c0cdfc3f5f8';
     public const string NEWS_LONG_COMMENT_SLUG = 'news-long-comment';
 
+    // Slug at the maximum allowed length (255). Fetch by ULID.
+    public const string NEWS_MAX_SLUG_ULID = '019f3419-6259-5e54-573c-2c0cdfc3f5f9';
+
     public const int NEWS_MANY_COMMENTS_COUNT = 30;
 
-    // Number of news deterministically attached to NewsCategoryStory::MAIN.
-    public const int CATEGORY_MAIN_NEWS_COUNT = 3;
+    public const int SLUG_MAX_LENGTH = 255;
+
+    // Number of news deterministically attached to NewsCategoryStory::PERFECT.
+    public const int CATEGORY_PERFECT_NEWS_COUNT = 3;
 
     public const int TITLE_MAX_LENGTH = 255;
 
@@ -96,11 +104,15 @@ final class NewsStory extends Story
         NewsCategoryStory::load();
 
         $admin = UserFactory::find(['email' => UserStory::ADMIN_EMAIL]);
-        $mainCategory = NewsCategoryFactory::find(['name' => NewsCategoryStory::MAIN_NAME]);
+        $mainCategory = NewsCategoryFactory::find(['name' => NewsCategoryStory::PERFECT_NAME]);
 
-        // --- Deterministic test cases -------------------------------------
+        $this->createDeterministic($admin, $mainCategory);
+        $this->createRandomFiller();
+    }
 
-        $perfect = $this->createPinnedNews(self::NEWS_PERFECT_ULID, [
+    private function createDeterministic(User $admin, NewsCategory $mainCategory): void
+    {
+        $perfect = $this->createPinned(NewsFactory::new(), self::NEWS_PERFECT_ULID, [
             'slug' => self::NEWS_PERFECT_SLUG,
             'title' => 'News perfect',
             'status' => NewsStatus::PUBLISHED,
@@ -110,7 +122,7 @@ final class NewsStory extends Story
         ]);
         NewsCommentFactory::createMany(5, ['news' => $perfect]);
 
-        $this->createPinnedNews(self::NEWS_NO_COMMENTS_ULID, [
+        $this->createPinned(NewsFactory::new(), self::NEWS_NO_COMMENTS_ULID, [
             'slug' => self::NEWS_NO_COMMENTS_SLUG,
             'title' => 'News without comments',
             'status' => NewsStatus::PUBLISHED,
@@ -119,7 +131,7 @@ final class NewsStory extends Story
             'createdBy' => $admin,
         ]);
 
-        $this->createPinnedNews(self::NEWS_DRAFT_ULID, [
+        $this->createPinned(NewsFactory::new(), self::NEWS_DRAFT_ULID, [
             'slug' => self::NEWS_DRAFT_SLUG,
             'title' => 'News draft',
             'status' => NewsStatus::DRAFT,
@@ -128,7 +140,7 @@ final class NewsStory extends Story
             'createdBy' => $admin,
         ]);
 
-        $this->createPinnedNews(self::NEWS_DRAFT_WITH_DATE_ULID, [
+        $this->createPinned(NewsFactory::new(), self::NEWS_DRAFT_WITH_DATE_ULID, [
             'slug' => self::NEWS_DRAFT_WITH_DATE_SLUG,
             'title' => 'News draft with date',
             'status' => NewsStatus::DRAFT,
@@ -137,7 +149,7 @@ final class NewsStory extends Story
             'createdBy' => $admin,
         ]);
 
-        $this->createPinnedNews(self::NEWS_ARCHIVED_ULID, [
+        $this->createPinned(NewsFactory::new(), self::NEWS_ARCHIVED_ULID, [
             'slug' => self::NEWS_ARCHIVED_SLUG,
             'title' => 'News archived',
             'status' => NewsStatus::ARCHIVED,
@@ -146,7 +158,7 @@ final class NewsStory extends Story
             'createdBy' => $admin,
         ]);
 
-        $this->createPinnedNews(self::NEWS_FUTURE_ULID, [
+        $this->createPinned(NewsFactory::new(), self::NEWS_FUTURE_ULID, [
             'slug' => self::NEWS_FUTURE_SLUG,
             'title' => 'News future',
             'status' => NewsStatus::PUBLISHED,
@@ -155,7 +167,7 @@ final class NewsStory extends Story
             'createdBy' => $admin,
         ]);
 
-        $this->createPinnedNews(self::NEWS_LONG_CONTENT_ULID, [
+        $this->createPinned(NewsFactory::new(), self::NEWS_LONG_CONTENT_ULID, [
             'slug' => self::NEWS_LONG_CONTENT_SLUG,
             'title' => 'News long content',
             'content' => faker()->paragraphs(10, true),
@@ -165,7 +177,7 @@ final class NewsStory extends Story
             'createdBy' => $admin,
         ]);
 
-        $this->createPinnedNews(self::NEWS_NO_CATEGORY_ULID, [
+        $this->createPinned(NewsFactory::new(), self::NEWS_NO_CATEGORY_ULID, [
             'slug' => self::NEWS_NO_CATEGORY_SLUG,
             'title' => 'News without category',
             'status' => NewsStatus::PUBLISHED,
@@ -174,7 +186,7 @@ final class NewsStory extends Story
             'createdBy' => $admin,
         ]);
 
-        $this->createPinnedNews(self::NEWS_NO_AUTHOR_ULID, [
+        $this->createPinned(NewsFactory::new(), self::NEWS_NO_AUTHOR_ULID, [
             'slug' => self::NEWS_NO_AUTHOR_SLUG,
             'title' => 'News without author',
             'status' => NewsStatus::PUBLISHED,
@@ -183,7 +195,7 @@ final class NewsStory extends Story
             'createdBy' => null,
         ]);
 
-        $deletedCommenter = $this->createPinnedNews(self::NEWS_DELETED_COMMENTER_ULID, [
+        $deletedCommenter = $this->createPinned(NewsFactory::new(), self::NEWS_DELETED_COMMENTER_ULID, [
             'slug' => self::NEWS_DELETED_COMMENTER_SLUG,
             'title' => 'News with a deleted commenter',
             'status' => NewsStatus::PUBLISHED,
@@ -191,14 +203,14 @@ final class NewsStory extends Story
             'category' => NewsCategoryFactory::randomOrCreate(),
             'createdBy' => $admin,
         ]);
-        // Two normal comments + one whose author was deleted (RGPD anonymisation).
+        // Two normal comments + one whose author was deleted.
         NewsCommentFactory::createMany(2, ['news' => $deletedCommenter]);
         NewsCommentFactory::createOne([
             'news' => $deletedCommenter,
             'user' => null,
         ]);
 
-        $manyComments = $this->createPinnedNews(self::NEWS_MANY_COMMENTS_ULID, [
+        $manyComments = $this->createPinned(NewsFactory::new(), self::NEWS_MANY_COMMENTS_ULID, [
             'slug' => self::NEWS_MANY_COMMENTS_SLUG,
             'title' => 'News with many comments',
             'status' => NewsStatus::PUBLISHED,
@@ -221,7 +233,7 @@ final class NewsStory extends Story
             ->many(self::NEWS_MANY_COMMENTS_COUNT)
             ->create(['news' => $manyComments]);
 
-        $longComment = $this->createPinnedNews(self::NEWS_LONG_COMMENT_ULID, [
+        $longComment = $this->createPinned(NewsFactory::new(), self::NEWS_LONG_COMMENT_ULID, [
             'slug' => self::NEWS_LONG_COMMENT_SLUG,
             'title' => 'News with a very long comment',
             'status' => NewsStatus::PUBLISHED,
@@ -234,7 +246,7 @@ final class NewsStory extends Story
             'comment' => implode("\n\n", faker()->paragraphs(40)),
         ]);
 
-        $this->createPinnedNews(self::NEWS_PUBLISHED_NO_DATE_ULID, [
+        $this->createPinned(NewsFactory::new(), self::NEWS_PUBLISHED_NO_DATE_ULID, [
             'slug' => self::NEWS_PUBLISHED_NO_DATE_SLUG,
             'title' => 'News published without date',
             'status' => NewsStatus::PUBLISHED,
@@ -244,7 +256,7 @@ final class NewsStory extends Story
         ]);
 
         // A known set of published news under the MAIN category (list-by-category).
-        NewsFactory::createMany(self::CATEGORY_MAIN_NEWS_COUNT, [
+        NewsFactory::createMany(self::CATEGORY_PERFECT_NEWS_COUNT, [
             'status' => NewsStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-6 days'),
             'category' => $mainCategory,
@@ -252,7 +264,7 @@ final class NewsStory extends Story
         ]);
 
         // Title at the max allowed length (255 chars) — boundary case.
-        $this->createPinnedNews(self::NEWS_MAX_TITLE_ULID, [
+        $this->createPinned(NewsFactory::new(), self::NEWS_MAX_TITLE_ULID, [
             'slug' => self::NEWS_MAX_TITLE_SLUG,
             'title' => substr(str_repeat('Very long news title ', 20), 0, self::TITLE_MAX_LENGTH),
             'status' => NewsStatus::PUBLISHED,
@@ -261,27 +273,22 @@ final class NewsStory extends Story
             'createdBy' => $admin,
         ]);
 
-        // --- Random filler ------------------------------------------------
-
-        $randomNews = NewsFactory::createMany(10);
-        NewsCommentFactory::createMany(15, fn (): array => [
-            'news' => faker()->randomElement($randomNews),
+        // Slug at the max allowed length (255 chars) — column boundary case.
+        $this->createPinned(NewsFactory::new(), self::NEWS_MAX_SLUG_ULID, [
+            'slug' => substr(str_repeat('very-long-news-slug-', 20), 0, self::SLUG_MAX_LENGTH),
+            'title' => 'News max slug',
+            'status' => NewsStatus::PUBLISHED,
+            'releasedAt' => new \DateTimeImmutable('-7 days'),
+            'category' => $mainCategory,
+            'createdBy' => $admin,
         ]);
     }
 
-    /**
-     * Create a News with a pinned ULID. The ULID is private with no setter
-     * (immutable identity), so it is assigned by reflection after instantiation
-     * — before persist — overriding the random one from the constructor.
-     *
-     * @param array<string, mixed> $attributes
-     */
-    private function createPinnedNews(string $ulid, array $attributes): News
+    private function createRandomFiller(): void
     {
-        return NewsFactory::new()
-            ->afterInstantiate(static function (News $news) use ($ulid): void {
-                (new \ReflectionProperty(News::class, 'ulid'))->setValue($news, Ulid::fromString($ulid));
-            })
-            ->create($attributes);
+        $randomNews = NewsFactory::createMany(10);
+        NewsCommentFactory::createMany(15, static fn (): array => [
+            'news' => faker()->randomElement($randomNews),
+        ]);
     }
 }

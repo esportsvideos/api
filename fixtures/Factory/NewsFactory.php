@@ -28,7 +28,7 @@ final class NewsFactory extends PersistentObjectFactory
             'status' => NewsStatus::DRAFT,
             'releasedAt' => null,
             'category' => NewsCategoryFactory::randomOrCreate(),
-            // slug is generated from the title on persist (SluggableTrait).
+            'createdBy' => UserFactory::findAdmin(),
         ];
     }
 }

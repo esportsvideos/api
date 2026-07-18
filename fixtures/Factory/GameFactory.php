@@ -25,7 +25,7 @@ final class GameFactory extends PersistentObjectFactory
             'name' => self::faker()->unique()->text(255),
             'description' => self::faker()->optional()->paragraph(),
             'icon' => null,
-            // slug is generated from the name on persist (SluggableTrait).
+            'createdBy' => UserFactory::findAdmin(),
         ];
     }
 }

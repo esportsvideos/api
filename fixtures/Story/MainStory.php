@@ -13,7 +13,16 @@ final class MainStory extends Story
     public function build(): void
     {
         GameStory::load();
-
+        TagStory::load();
+        PlayerStory::load();
+        VideoCategoryStory::load();
+        EditorStory::load();
+        MusicStory::load();
+        VideoStory::load();
+        UserFavoriteStory::load();
+        PlaylistStory::load();
+        ChangeProposalStory::load();
+        DeadLinkReportStory::load();
         NewsStory::load();
     }
 }

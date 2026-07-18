@@ -24,6 +24,7 @@ final class NewsCategoryFactory extends PersistentObjectFactory
         return [
             'name' => self::faker()->unique()->words(3, true),
             'description' => self::faker()->paragraph(),
+            'createdBy' => UserFactory::findAdmin(),
         ];
     }
 }

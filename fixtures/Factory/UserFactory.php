@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\DataFixtures\Factory;
 
+use App\DataFixtures\Story\UserStory;
 use App\Entity\User;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
@@ -25,7 +26,6 @@ final class UserFactory extends PersistentObjectFactory
             'email' => self::faker()->unique()->safeEmail(),
             'nickname' => self::faker()->userName(),
             'roles' => ['ROLE_USER'],
-            // Placeholder, NOT a real hash. Auth tests must set/hash their own.
             'password' => 'password',
             'firstname' => self::faker()->firstName(),
             'lastname' => self::faker()->lastName(),
@@ -36,5 +36,15 @@ final class UserFactory extends PersistentObjectFactory
     public function isAdmin(): self
     {
         return $this->with(['roles' => ['ROLE_ADMIN']]);
+    }
+
+    /**
+     * The pinned admin account, used as the author (createdBy) of fixture data.
+     *
+     * Requires {@see UserStory} to have been loaded first.
+     */
+    public static function findAdmin(): User
+    {
+        return self::find(['email' => UserStory::ADMIN_EMAIL]);
     }
 }
