@@ -15,11 +15,18 @@ services:
         networks:
             - esv
 
+    redis:
+        image: redis:8.6.2-alpine
+        networks:
+            - esv
+
     php:
         image: ${COMPOSE_PHP_IMAGE}-dev
         depends_on:
             postgres:
                 condition: service_healthy
+            redis:
+                condition: service_started
         volumes:
             - "./:/var/www:rw"
         environment:
@@ -56,6 +63,21 @@ services:
         labels:
             - "traefik.enable=true"
             - "traefik.http.routers.adminer.rule=Host(`adminer.esv.localhost`)"
+        profiles:
+            - tools
+            - all
+        networks:
+            - esv
+
+    redis-insight:
+        image: redis/redisinsight:latest
+        depends_on:
+            redis:
+                condition: service_started
+        labels:
+            - "traefik.enable=true"
+            - "traefik.http.routers.redis-insight.rule=Host(`redis.esv.localhost`)"
+            - "traefik.http.services.redis-insight.loadbalancer.server.port=5540"
         profiles:
             - tools
             - all

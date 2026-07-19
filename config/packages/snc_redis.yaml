@@ -1,0 +1,16 @@
+snc_redis:
+    clients:
+        user:
+            type: phpredis
+            alias: user
+            dsn: "%env(REDIS_URL)%"
+            logging: false
+            options:
+                prefix: "esv:"
+
+when@test:
+    snc_redis:
+        clients:
+            user:
+                options:
+                    prefix: "esv_test:"
