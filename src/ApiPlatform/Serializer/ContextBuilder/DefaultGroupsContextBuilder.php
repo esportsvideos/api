@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Serializer\ContextBuilder;
+namespace App\ApiPlatform\Serializer\ContextBuilder;
 
 use ApiPlatform\State\SerializerContextBuilderInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsDecorator;

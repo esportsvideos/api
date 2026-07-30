@@ -24,12 +24,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['user:collection', 'user:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['user:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['user:read'],
-    ]
 )]
 class User implements IdentifiableInterface, UlidableInterface, TimestampableInterface, UserInterface, PasswordAuthenticatedUserInterface
 {
@@ -38,18 +43,18 @@ class User implements IdentifiableInterface, UlidableInterface, TimestampableInt
     use TimestampableTrait;
 
     #[ORM\Column(length: 255, unique: true)]
-    #[Groups(['user:read'])]
+    #[Groups(['user:collection'])]
     private ?string $email = null;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['user:read'])]
+    #[Groups(['user:collection'])]
     private ?string $username = null;
 
     /**
      * ISO 3166-1 alpha-2 country code.
      */
     #[ORM\Column(length: 2, nullable: true)]
-    #[Groups(['user:read'])]
+    #[Groups(['user:collection'])]
     private ?string $country = null;
 
     /**
@@ -62,15 +67,15 @@ class User implements IdentifiableInterface, UlidableInterface, TimestampableInt
      * @var list<string>
      */
     #[ORM\Column]
-    #[Groups(['user:read'])]
+    #[Groups(['user:collection'])]
     private array $roles = [];
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['user:read'])]
+    #[Groups(['user:collection'])]
     private ?string $firstname = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['user:read'])]
+    #[Groups(['user:collection'])]
     private ?string $lastname = null;
 
     public function getEmail(): ?string

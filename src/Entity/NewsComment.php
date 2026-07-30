@@ -21,12 +21,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['news_comment:collection', 'news_comment:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['news_comment:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['news_comment:read'],
-    ]
 )]
 class NewsComment implements IdentifiableInterface, UlidableInterface, TimestampableInterface
 {
@@ -36,7 +41,7 @@ class NewsComment implements IdentifiableInterface, UlidableInterface, Timestamp
 
     #[ORM\ManyToOne(targetEntity: News::class, inversedBy: 'comments')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    #[Groups(['news_comment:read'])]
+    #[Groups(['news_comment:collection'])]
     private ?News $news = null;
 
     /**
@@ -45,11 +50,11 @@ class NewsComment implements IdentifiableInterface, UlidableInterface, Timestamp
      */
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['news_comment:read'])]
+    #[Groups(['news_comment:collection'])]
     private ?User $user = null;
 
     #[ORM\Column(type: 'text')]
-    #[Groups(['news_comment:read'])]
+    #[Groups(['news_comment:collection'])]
     private ?string $comment = null;
 
     public function getNews(): ?News

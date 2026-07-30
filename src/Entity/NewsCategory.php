@@ -23,12 +23,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['news_category:collection', 'news_category:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['news_category:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['news_category:read'],
-    ]
 )]
 class NewsCategory implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface
 {
@@ -38,11 +43,11 @@ class NewsCategory implements IdentifiableInterface, UlidableInterface, Timestam
     use BlameableTrait;
 
     #[ORM\Column(length: 255, unique: true)]
-    #[Groups(['news_category:read'])]
+    #[Groups(['news_category:collection'])]
     private ?string $name = null;
 
     #[ORM\Column(type: 'text', nullable: true)]
-    #[Groups(['news_category:read'])]
+    #[Groups(['news_category:collection'])]
     private ?string $description = null;
 
     public function getName(): ?string

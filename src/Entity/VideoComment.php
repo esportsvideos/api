@@ -21,12 +21,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['video_comment:collection', 'video_comment:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['video_comment:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['video_comment:read'],
-    ]
 )]
 class VideoComment implements IdentifiableInterface, UlidableInterface, TimestampableInterface
 {
@@ -36,7 +41,7 @@ class VideoComment implements IdentifiableInterface, UlidableInterface, Timestam
 
     #[ORM\ManyToOne(targetEntity: Video::class, inversedBy: 'comments')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    #[Groups(['video_comment:read'])]
+    #[Groups(['video_comment:collection'])]
     private ?Video $video = null;
 
     /**
@@ -45,11 +50,11 @@ class VideoComment implements IdentifiableInterface, UlidableInterface, Timestam
      */
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['video_comment:read'])]
+    #[Groups(['video_comment:collection'])]
     private ?User $user = null;
 
     #[ORM\Column(type: 'text')]
-    #[Groups(['video_comment:read'])]
+    #[Groups(['video_comment:collection'])]
     private ?string $comment = null;
 
     public function getVideo(): ?Video

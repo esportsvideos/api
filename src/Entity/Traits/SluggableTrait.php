@@ -26,7 +26,7 @@ use Symfony\Component\String\Slugger\AsciiSlugger;
 trait SluggableTrait
 {
     #[ORM\Column(length: 255, unique: true, nullable: true)]
-    #[Groups(['video:read', 'game:read', 'tag:read', 'player:read', 'news:read'])]
+    #[Groups(['video:collection', 'game:collection', 'tag:collection', 'player:collection', 'news:collection'])]
     private ?string $slug = null;
 
     public function getSlug(): ?string

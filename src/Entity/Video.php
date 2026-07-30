@@ -29,12 +29,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['video:collection', 'video:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['video:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['video:read'],
-    ]
 )]
 class Video implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface, SluggableInterface
 {
@@ -45,18 +50,18 @@ class Video implements IdentifiableInterface, UlidableInterface, TimestampableIn
     use SluggableTrait;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['video:read'])]
+    #[Groups(['video:collection'])]
     private ?string $title = null;
 
     #[ORM\Column(type: 'text', nullable: true)]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private ?string $description = null;
 
     /**
      * Duration in seconds.
      */
     #[ORM\Column]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private ?int $duration = null;
 
     /**
@@ -64,63 +69,63 @@ class Video implements IdentifiableInterface, UlidableInterface, TimestampableIn
      * createdAt audit timestamp of the row.
      */
     #[ORM\Column(type: 'datetime_immutable')]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private ?\DateTimeImmutable $releasedAt = null;
 
     #[ORM\Column(type: 'string', length: 20, enumType: PublicationStatus::class, options: ['default' => PublicationStatus::DRAFT->value])]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private PublicationStatus $status = PublicationStatus::DRAFT;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private ?User $publishedBy = null;
 
     #[ORM\ManyToOne(targetEntity: VideoCategory::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private ?VideoCategory $category = null;
 
     /**
      * @var Collection<int, Tag>
      */
     #[ORM\ManyToMany(targetEntity: Tag::class, inversedBy: 'videos')]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private Collection $tags;
 
     /**
      * @var Collection<int, Player>
      */
     #[ORM\ManyToMany(targetEntity: Player::class, inversedBy: 'videos')]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private Collection $players;
 
     /**
      * @var Collection<int, Game>
      */
     #[ORM\ManyToMany(targetEntity: Game::class, inversedBy: 'videos')]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private Collection $games;
 
     /**
      * @var Collection<int, Editor>
      */
     #[ORM\ManyToMany(targetEntity: Editor::class, inversedBy: 'videos')]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private Collection $editors;
 
     /**
      * @var Collection<int, VideoLink>
      */
     #[ORM\OneToMany(targetEntity: VideoLink::class, mappedBy: 'video', cascade: ['persist'], orphanRemoval: true)]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private Collection $links;
 
     /**
      * @var Collection<int, VideoComment>
      */
     #[ORM\OneToMany(targetEntity: VideoComment::class, mappedBy: 'video', cascade: ['persist'], orphanRemoval: true)]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private Collection $comments;
 
     /**
@@ -128,14 +133,14 @@ class Video implements IdentifiableInterface, UlidableInterface, TimestampableIn
      */
     #[ORM\OneToMany(targetEntity: VideoMusic::class, mappedBy: 'video', cascade: ['persist'], orphanRemoval: true)]
     #[ORM\OrderBy(['position' => 'ASC'])]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private Collection $videoMusics;
 
     /**
      * @var Collection<int, VideoPicture>
      */
     #[ORM\OneToMany(targetEntity: VideoPicture::class, mappedBy: 'video', cascade: ['persist'], orphanRemoval: true)]
-    #[Groups(['video:read'])]
+    #[Groups(['video:item'])]
     private Collection $pictures;
 
     public function __construct()

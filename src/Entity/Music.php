@@ -25,12 +25,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['music:collection', 'music:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['music:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['music:read'],
-    ]
 )]
 class Music implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface
 {
@@ -40,15 +45,15 @@ class Music implements IdentifiableInterface, UlidableInterface, TimestampableIn
     use BlameableTrait;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['music:read'])]
+    #[Groups(['music:collection'])]
     private ?string $title = null;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['music:read'])]
+    #[Groups(['music:collection'])]
     private ?string $artist = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['music:read'])]
+    #[Groups(['music:collection'])]
     private ?string $album = null;
 
     /**

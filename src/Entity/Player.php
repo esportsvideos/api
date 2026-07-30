@@ -27,12 +27,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['player:collection', 'player:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['player:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['player:read'],
-    ]
 )]
 class Player implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface, SluggableInterface
 {
@@ -43,34 +48,34 @@ class Player implements IdentifiableInterface, UlidableInterface, TimestampableI
     use SluggableTrait;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['player:read'])]
+    #[Groups(['player:collection'])]
     private ?string $mainNickname = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['player:read'])]
+    #[Groups(['player:collection'])]
     private ?string $firstname = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['player:read'])]
+    #[Groups(['player:collection'])]
     private ?string $lastname = null;
 
     /**
      * ISO 3166-1 alpha-2 country code.
      */
     #[ORM\Column(length: 2, nullable: true)]
-    #[Groups(['player:read'])]
+    #[Groups(['player:collection'])]
     private ?string $country = null;
 
     #[ORM\OneToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(unique: true, nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['player:read'])]
+    #[Groups(['player:collection'])]
     private ?User $user = null;
 
     /**
      * @var Collection<int, PlayerNickname>
      */
     #[ORM\OneToMany(targetEntity: PlayerNickname::class, mappedBy: 'player', cascade: ['persist'], orphanRemoval: true)]
-    #[Groups(['player:read'])]
+    #[Groups(['player:item'])]
     private Collection $nicknames;
 
     /**

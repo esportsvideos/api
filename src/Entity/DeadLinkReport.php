@@ -23,12 +23,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['dead_link_report:collection', 'dead_link_report:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['dead_link_report:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['dead_link_report:read'],
-    ]
 )]
 class DeadLinkReport implements IdentifiableInterface, UlidableInterface, TimestampableInterface
 {
@@ -42,20 +47,20 @@ class DeadLinkReport implements IdentifiableInterface, UlidableInterface, Timest
      */
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['dead_link_report:read'])]
+    #[Groups(['dead_link_report:collection'])]
     private ?User $user = null;
 
     #[ORM\ManyToOne(targetEntity: VideoLink::class)]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    #[Groups(['dead_link_report:read'])]
+    #[Groups(['dead_link_report:collection'])]
     private ?VideoLink $videoLink = null;
 
     #[ORM\Column(type: 'string', length: 10, enumType: DeadLinkReportStatus::class, options: ['default' => DeadLinkReportStatus::PENDING->value])]
-    #[Groups(['dead_link_report:read'])]
+    #[Groups(['dead_link_report:collection'])]
     private DeadLinkReportStatus $status = DeadLinkReportStatus::PENDING;
 
     #[ORM\Column(type: 'text', nullable: true)]
-    #[Groups(['dead_link_report:read'])]
+    #[Groups(['dead_link_report:collection'])]
     private ?string $reason = null;
 
     public function getUser(): ?User

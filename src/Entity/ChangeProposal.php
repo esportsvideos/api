@@ -26,12 +26,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['change_proposal:collection', 'change_proposal:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['change_proposal:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['change_proposal:read'],
-    ]
 )]
 class ChangeProposal implements IdentifiableInterface, UlidableInterface, TimestampableInterface
 {
@@ -41,15 +46,15 @@ class ChangeProposal implements IdentifiableInterface, UlidableInterface, Timest
 
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['change_proposal:read'])]
+    #[Groups(['change_proposal:collection'])]
     private ?User $user = null;
 
     #[ORM\Column(type: 'string', length: 10, enumType: ChangeProposalAction::class)]
-    #[Groups(['change_proposal:read'])]
+    #[Groups(['change_proposal:collection'])]
     private ?ChangeProposalAction $action = null;
 
     #[ORM\Column(length: 20, enumType: ChangeProposalEntityType::class)]
-    #[Groups(['change_proposal:read'])]
+    #[Groups(['change_proposal:collection'])]
     private ?ChangeProposalEntityType $entityType = null;
 
     /**
@@ -58,34 +63,34 @@ class ChangeProposal implements IdentifiableInterface, UlidableInterface, Timest
      * internal int id — so the API/front can reference it.
      */
     #[ORM\Column(length: 36, nullable: true)]
-    #[Groups(['change_proposal:read'])]
+    #[Groups(['change_proposal:collection'])]
     private ?string $entityUlid = null;
 
     /**
      * @var array<string, mixed>|null
      */
     #[ORM\Column(type: 'json', nullable: true)]
-    #[Groups(['change_proposal:read'])]
+    #[Groups(['change_proposal:collection'])]
     private ?array $payload = null;
 
     #[ORM\Column(type: 'string', length: 10, enumType: ChangeProposalStatus::class, options: ['default' => ChangeProposalStatus::PENDING->value])]
-    #[Groups(['change_proposal:read'])]
+    #[Groups(['change_proposal:collection'])]
     private ChangeProposalStatus $status = ChangeProposalStatus::PENDING;
 
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
-    #[Groups(['change_proposal:read'])]
+    #[Groups(['change_proposal:collection'])]
     private ?\DateTimeImmutable $reviewedAt = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['change_proposal:read'])]
+    #[Groups(['change_proposal:collection'])]
     private ?User $reviewedBy = null;
 
     /**
      * Reviewer's note explaining the decision — especially a rejection.
      */
     #[ORM\Column(type: 'text', nullable: true)]
-    #[Groups(['change_proposal:read'])]
+    #[Groups(['change_proposal:collection'])]
     private ?string $reviewComment = null;
 
     public function getUser(): ?User

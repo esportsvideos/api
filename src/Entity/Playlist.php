@@ -23,12 +23,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['playlist:collection', 'playlist:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['playlist:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['playlist:read'],
-    ]
 )]
 class Playlist implements IdentifiableInterface, UlidableInterface, TimestampableInterface
 {
@@ -37,12 +42,12 @@ class Playlist implements IdentifiableInterface, UlidableInterface, Timestampabl
     use TimestampableTrait;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['playlist:read'])]
+    #[Groups(['playlist:collection'])]
     private ?string $title = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    #[Groups(['playlist:read'])]
+    #[Groups(['playlist:collection'])]
     private ?User $user = null;
 
     /**
@@ -50,7 +55,7 @@ class Playlist implements IdentifiableInterface, UlidableInterface, Timestampabl
      */
     #[ORM\OneToMany(targetEntity: PlaylistVideo::class, mappedBy: 'playlist', cascade: ['persist'], orphanRemoval: true)]
     #[ORM\OrderBy(['position' => 'ASC'])]
-    #[Groups(['playlist:read'])]
+    #[Groups(['playlist:item'])]
     private Collection $items;
 
     public function __construct()

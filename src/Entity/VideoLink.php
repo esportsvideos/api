@@ -26,12 +26,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['video_link:collection', 'video_link:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['video_link:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['video_link:read'],
-    ]
 )]
 class VideoLink implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface
 {
@@ -42,26 +47,26 @@ class VideoLink implements IdentifiableInterface, UlidableInterface, Timestampab
 
     #[ORM\ManyToOne(targetEntity: Video::class, inversedBy: 'links')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    #[Groups(['video_link:read'])]
+    #[Groups(['video_link:collection'])]
     private ?Video $video = null;
 
     #[ORM\Column(options: ['default' => 0])]
-    #[Groups(['video_link:read'])]
+    #[Groups(['video_link:collection'])]
     private int $clickCount = 0;
 
     #[ORM\Column(type: 'string', length: 20, enumType: VideoLinkType::class)]
-    #[Groups(['video_link:read'])]
+    #[Groups(['video_link:collection'])]
     private ?VideoLinkType $type = null;
 
     #[ORM\Column(length: 2048)]
-    #[Groups(['video_link:read'])]
+    #[Groups(['video_link:collection'])]
     private ?string $link = null;
 
     /**
      * Direct-download only (null for streaming links).
      */
     #[ORM\Column(type: 'string', length: 10, nullable: true, enumType: VideoQuality::class)]
-    #[Groups(['video_link:read'])]
+    #[Groups(['video_link:collection'])]
     private ?VideoQuality $quality = null;
 
     /**
@@ -69,14 +74,14 @@ class VideoLink implements IdentifiableInterface, UlidableInterface, Timestampab
      * hydrated as a numeric string to avoid platform int overflow.
      */
     #[ORM\Column(type: 'bigint', nullable: true)]
-    #[Groups(['video_link:read'])]
+    #[Groups(['video_link:collection'])]
     private ?string $fileSize = null;
 
     /**
      * Direct-download only (null for streaming links).
      */
     #[ORM\Column(type: 'string', length: 10, nullable: true, enumType: VideoFormat::class)]
-    #[Groups(['video_link:read'])]
+    #[Groups(['video_link:collection'])]
     private ?VideoFormat $format = null;
 
     public function getVideo(): ?Video

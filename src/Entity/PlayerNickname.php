@@ -19,12 +19,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\UniqueConstraint(name: 'uniq_player_nickname', columns: ['player_id', 'nickname'])]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['player_nickname:collection', 'player_nickname:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['player_nickname:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['player_nickname:read'],
-    ]
 )]
 class PlayerNickname implements IdentifiableInterface, UlidableInterface
 {
@@ -33,11 +38,11 @@ class PlayerNickname implements IdentifiableInterface, UlidableInterface
 
     #[ORM\ManyToOne(targetEntity: Player::class, inversedBy: 'nicknames')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    #[Groups(['player_nickname:read'])]
+    #[Groups(['player_nickname:collection'])]
     private ?Player $player = null;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['player_nickname:read'])]
+    #[Groups(['player_nickname:collection'])]
     private ?string $nickname = null;
 
     public function getPlayer(): ?Player

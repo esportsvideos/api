@@ -29,12 +29,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['news:collection', 'news:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['news:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['news:read'],
-    ]
 )]
 class News implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface, SluggableInterface
 {
@@ -45,31 +50,31 @@ class News implements IdentifiableInterface, UlidableInterface, TimestampableInt
     use SluggableTrait;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['news:read'])]
+    #[Groups(['news:collection'])]
     private ?string $title = null;
 
     #[ORM\Column(type: 'text')]
-    #[Groups(['news:read'])]
+    #[Groups(['news:collection'])]
     private ?string $content = null;
 
     #[ORM\Column(type: 'string', length: 20, enumType: PublicationStatus::class, options: ['default' => PublicationStatus::DRAFT->value])]
-    #[Groups(['news:read'])]
+    #[Groups(['news:collection'])]
     private PublicationStatus $status = PublicationStatus::DRAFT;
 
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
-    #[Groups(['news:read'])]
+    #[Groups(['news:collection'])]
     private ?\DateTimeImmutable $releasedAt = null;
 
     #[ORM\ManyToOne(targetEntity: NewsCategory::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['news:read'])]
+    #[Groups(['news:collection'])]
     private ?NewsCategory $category = null;
 
     /**
      * @var Collection<int, NewsComment>
      */
     #[ORM\OneToMany(targetEntity: NewsComment::class, mappedBy: 'news', cascade: ['persist'], orphanRemoval: true)]
-    #[Groups(['news:read'])]
+    #[Groups(['news:item'])]
     private Collection $comments;
 
     public function __construct()

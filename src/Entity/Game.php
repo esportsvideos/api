@@ -27,12 +27,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['game:collection', 'game:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['game:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['game:read'],
-    ]
 )]
 class Game implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface, SluggableInterface
 {
@@ -43,15 +48,15 @@ class Game implements IdentifiableInterface, UlidableInterface, TimestampableInt
     use SluggableTrait;
 
     #[ORM\Column(length: 255, unique: true)]
-    #[Groups(['game:read'])]
+    #[Groups(['game:collection'])]
     private ?string $name = null;
 
     #[ORM\Column(type: 'text', nullable: true)]
-    #[Groups(['game:read'])]
+    #[Groups(['game:collection'])]
     private ?string $description = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Groups(['game:read'])]
+    #[Groups(['game:collection'])]
     private ?string $icon = null;
 
     /**

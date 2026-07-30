@@ -25,12 +25,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['editor:collection', 'editor:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['editor:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['editor:read'],
-    ]
 )]
 class Editor implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface
 {
@@ -40,20 +45,20 @@ class Editor implements IdentifiableInterface, UlidableInterface, TimestampableI
     use BlameableTrait;
 
     #[ORM\Column(length: 255, unique: true)]
-    #[Groups(['editor:read'])]
+    #[Groups(['editor:collection'])]
     private ?string $nickname = null;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['editor:read'])]
+    #[Groups(['editor:collection'])]
     private ?string $firstname = null;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['editor:read'])]
+    #[Groups(['editor:collection'])]
     private ?string $lastname = null;
 
     #[ORM\OneToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(unique: true, nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['editor:read'])]
+    #[Groups(['editor:item'])]
     private ?User $user = null;
 
     /**

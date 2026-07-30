@@ -27,12 +27,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['tag:collection', 'tag:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['tag:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['tag:read'],
-    ]
 )]
 class Tag implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface, SluggableInterface
 {
@@ -43,11 +48,11 @@ class Tag implements IdentifiableInterface, UlidableInterface, TimestampableInte
     use SluggableTrait;
 
     #[ORM\Column(length: 255, unique: true)]
-    #[Groups(['tag:read'])]
+    #[Groups(['tag:collection'])]
     private ?string $name = null;
 
     #[ORM\Column(type: 'text', nullable: true)]
-    #[Groups(['tag:read'])]
+    #[Groups(['tag:collection'])]
     private ?string $description = null;
 
     /**

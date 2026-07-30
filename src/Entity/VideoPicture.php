@@ -23,12 +23,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['video_picture:collection', 'video_picture:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['video_picture:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['video_picture:read'],
-    ]
 )]
 class VideoPicture implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface
 {
@@ -39,11 +44,11 @@ class VideoPicture implements IdentifiableInterface, UlidableInterface, Timestam
 
     #[ORM\ManyToOne(targetEntity: Video::class, inversedBy: 'pictures')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    #[Groups(['video_picture:read'])]
+    #[Groups(['video_picture:collection'])]
     private ?Video $video = null;
 
     #[ORM\Column(length: 2048)]
-    #[Groups(['video_picture:read'])]
+    #[Groups(['video_picture:collection'])]
     private ?string $url = null;
 
     public function getVideo(): ?Video

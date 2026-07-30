@@ -23,12 +23,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\HasLifecycleCallbacks]
 #[ApiResource(
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            normalizationContext: [
+                'groups' => ['video_category:collection', 'video_category:item'],
+            ]
+        ),
+        new GetCollection(
+            normalizationContext: [
+                'groups' => ['video_category:collection'],
+            ]
+        ),
     ],
-    normalizationContext: [
-        'groups' => ['video_category:read'],
-    ]
 )]
 class VideoCategory implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface
 {
@@ -38,11 +43,11 @@ class VideoCategory implements IdentifiableInterface, UlidableInterface, Timesta
     use BlameableTrait;
 
     #[ORM\Column(length: 255, unique: true)]
-    #[Groups(['video_category:read'])]
+    #[Groups(['video_category:collection'])]
     private ?string $name = null;
 
     #[ORM\Column(type: 'text', nullable: true)]
-    #[Groups(['video_category:read'])]
+    #[Groups(['video_category:collection'])]
     private ?string $description = null;
 
     public function getName(): ?string
