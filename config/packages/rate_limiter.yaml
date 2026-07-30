@@ -1,0 +1,8 @@
+framework:
+    rate_limiter:
+        token_refresh:
+            policy: 'sliding_window'
+            limit: 10
+            interval: '1 minute'
+            cache_pool: 'app.cache.rate_limiter'
+            lock_factory: 'lock.rate_limiter.factory'

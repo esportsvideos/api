@@ -4,9 +4,18 @@ services:
     _defaults:
         autowire: true
         autoconfigure: true
+        bind:
+            Redis $userRedisClient: '@snc_redis.user'
 
     App\:
         resource: '../src/'
+
+    app.cache.rate_limiter:
+        class: Symfony\Component\Cache\Adapter\RedisAdapter
+        autowire: false
+        arguments:
+            $redis: '@snc_redis.user'
+            $namespace: 'rate_limiter'
 
 when@dev:
     services:

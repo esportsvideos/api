@@ -78,6 +78,14 @@ class User implements IdentifiableInterface, UlidableInterface, TimestampableInt
     #[Groups(['user:collection'])]
     private ?string $lastname = null;
 
+    /**
+     * Bumped to invalidate every outstanding access/refresh token of this user
+     * at once (revoke all sessions). The version is embedded in each token's
+     * Redis value; a mismatch rejects the token. Never exposed through the API.
+     */
+    #[ORM\Column(options: ['default' => 0])]
+    private int $tokenVersion = 0;
+
     public function getEmail(): ?string
     {
         return $this->email;
@@ -168,6 +176,23 @@ class User implements IdentifiableInterface, UlidableInterface, TimestampableInt
     public function setLastname(?string $lastname): static
     {
         $this->lastname = $lastname;
+
+        return $this;
+    }
+
+    public function getTokenVersion(): int
+    {
+        return $this->tokenVersion;
+    }
+
+    /**
+     * Revoke all of this user's sessions: every token minted with an earlier
+     * version is rejected on next use. Call on password change, ban, or refresh
+     * token reuse. The caller is responsible for flushing.
+     */
+    public function incrementTokenVersion(): static
+    {
+        ++$this->tokenVersion;
 
         return $this;
     }
