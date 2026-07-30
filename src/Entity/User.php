@@ -43,7 +43,7 @@ class User implements IdentifiableInterface, UlidableInterface, TimestampableInt
 
     #[ORM\Column(length: 255)]
     #[Groups(['user:read'])]
-    private ?string $nickname = null;
+    private ?string $username = null;
 
     /**
      * ISO 3166-1 alpha-2 country code.
@@ -85,14 +85,14 @@ class User implements IdentifiableInterface, UlidableInterface, TimestampableInt
         return $this;
     }
 
-    public function getNickname(): ?string
+    public function getUsername(): ?string
     {
-        return $this->nickname;
+        return $this->username;
     }
 
-    public function setNickname(string $nickname): static
+    public function setUsername(string $username): static
     {
-        $this->nickname = $nickname;
+        $this->username = $username;
 
         return $this;
     }

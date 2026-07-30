@@ -43,9 +43,9 @@ final class UserStory extends Story
     public const string LASTNAME_ONLY_ULID = '019f340f-c408-0141-f8a8-8176ae6aa893';
     public const string LASTNAME_ONLY_EMAIL = 'lastname-only@esports-videos.com';
 
-    // Nickname at the maximum allowed length (255).
-    public const string MAX_NICKNAME_ULID = '019f340f-c408-0141-f8a8-8176ae6aa894';
-    public const string MAX_NICKNAME_EMAIL = 'max-nickname@esports-videos.com';
+    // Username at the maximum allowed length (255).
+    public const string MAX_USERNAME_ULID = '019f340f-c408-0141-f8a8-8176ae6aa894';
+    public const string MAX_USERNAME_EMAIL = 'max-username@esports-videos.com';
 
     // Firstname at the maximum allowed length (255).
     public const string MAX_FIRSTNAME_ULID = '019f340f-c408-0141-f8a8-8176ae6aa896';
@@ -59,7 +59,7 @@ final class UserStory extends Story
     public const string MAX_ALL_ULID = '019f340f-c408-0141-f8a8-8176ae6aa895';
     public const string MAX_ALL_EMAIL = 'max-all@esports-videos.com';
 
-    public const int NICKNAME_MAX_LENGTH = 255;
+    public const int USERNAME_MAX_LENGTH = 255;
 
     public const int FIRSTNAME_MAX_LENGTH = 255;
 
@@ -75,7 +75,7 @@ final class UserStory extends Story
     {
         $this->createPinned(UserFactory::new()->isAdmin(), self::ADMIN_ULID, [
             'email' => self::ADMIN_EMAIL,
-            'nickname' => 'admin',
+            'username' => 'admin',
             'country' => 'FR',
             'firstname' => 'admin',
             'lastname' => 'admin',
@@ -83,7 +83,7 @@ final class UserStory extends Story
 
         $this->createPinned(UserFactory::new(), self::USER_ULID, [
             'email' => self::USER_EMAIL,
-            'nickname' => 'user',
+            'username' => 'user',
             'country' => 'FR',
             'firstname' => 'user',
             'lastname' => 'user',
@@ -91,55 +91,55 @@ final class UserStory extends Story
 
         $this->createPinned(UserFactory::new(), self::NO_COUNTRY_ULID, [
             'email' => self::NO_COUNTRY_EMAIL,
-            'nickname' => 'no-country',
+            'username' => 'no-country',
             'country' => null,
         ]);
 
         $this->createPinned(UserFactory::new(), self::NO_NAME_ULID, [
             'email' => self::NO_NAME_EMAIL,
-            'nickname' => 'no-name',
+            'username' => 'no-name',
             'firstname' => null,
             'lastname' => null,
         ]);
 
         $this->createPinned(UserFactory::new(), self::FIRSTNAME_ONLY_ULID, [
             'email' => self::FIRSTNAME_ONLY_EMAIL,
-            'nickname' => 'firstname-only',
+            'username' => 'firstname-only',
             'firstname' => 'Solo',
             'lastname' => null,
         ]);
 
         $this->createPinned(UserFactory::new(), self::LASTNAME_ONLY_ULID, [
             'email' => self::LASTNAME_ONLY_EMAIL,
-            'nickname' => 'lastname-only',
+            'username' => 'lastname-only',
             'firstname' => null,
             'lastname' => 'Solo',
         ]);
 
-        // Nickname at the max allowed length (255 chars) — boundary case.
-        $this->createPinned(UserFactory::new(), self::MAX_NICKNAME_ULID, [
-            'email' => self::MAX_NICKNAME_EMAIL,
-            'nickname' => substr(str_repeat('Very long nickname ', 20), 0, self::NICKNAME_MAX_LENGTH),
+        // Username at the max allowed length (255 chars) — boundary case.
+        $this->createPinned(UserFactory::new(), self::MAX_USERNAME_ULID, [
+            'email' => self::MAX_USERNAME_EMAIL,
+            'username' => substr(str_repeat('Very long username ', 20), 0, self::USERNAME_MAX_LENGTH),
         ]);
 
         // Firstname at the max allowed length (255 chars) — boundary case.
         $this->createPinned(UserFactory::new(), self::MAX_FIRSTNAME_ULID, [
             'email' => self::MAX_FIRSTNAME_EMAIL,
-            'nickname' => 'max-firstname',
+            'username' => 'max-firstname',
             'firstname' => substr(str_repeat('Very long firstname ', 20), 0, self::FIRSTNAME_MAX_LENGTH),
         ]);
 
         // Lastname at the max allowed length (255 chars) — boundary case.
         $this->createPinned(UserFactory::new(), self::MAX_LASTNAME_ULID, [
             'email' => self::MAX_LASTNAME_EMAIL,
-            'nickname' => 'max-lastname',
+            'username' => 'max-lastname',
             'lastname' => substr(str_repeat('Very long lastname ', 20), 0, self::LASTNAME_MAX_LENGTH),
         ]);
 
         // Every string field at the max allowed length (255 chars) — combined boundary case.
         $this->createPinned(UserFactory::new(), self::MAX_ALL_ULID, [
             'email' => self::MAX_ALL_EMAIL,
-            'nickname' => substr(str_repeat('Very long nickname all ', 20), 0, self::NICKNAME_MAX_LENGTH),
+            'username' => substr(str_repeat('Very long username all ', 20), 0, self::USERNAME_MAX_LENGTH),
             'firstname' => substr(str_repeat('Very long firstname ', 20), 0, self::FIRSTNAME_MAX_LENGTH),
             'lastname' => substr(str_repeat('Very long lastname ', 20), 0, self::LASTNAME_MAX_LENGTH),
         ]);
