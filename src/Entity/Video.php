@@ -9,6 +9,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use App\Entity\Contract\BlameableInterface;
 use App\Entity\Contract\IdentifiableInterface;
+use App\Entity\Contract\PublishableInterface;
 use App\Entity\Contract\SluggableInterface;
 use App\Entity\Contract\TimestampableInterface;
 use App\Entity\Contract\UlidableInterface;
@@ -41,7 +42,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
         ),
     ],
 )]
-class Video implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface, SluggableInterface
+class Video implements IdentifiableInterface, UlidableInterface, TimestampableInterface, BlameableInterface, SluggableInterface, PublishableInterface
 {
     use IdentifiableTrait;
     use UlidTrait { __construct as private initUlid; }
