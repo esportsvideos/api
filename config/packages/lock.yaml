@@ -1,0 +1,6 @@
+framework:
+    lock:
+        # Service id (not a DSN): StoreFactory builds a RedisStore on the existing
+        # snc_redis client, so locking reuses the connection already used for tokens.
+        # Consumed by the rate limiters to make their counters atomic across replicas.
+        rate_limiter: 'snc_redis.user'
