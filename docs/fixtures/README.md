@@ -62,7 +62,7 @@ games → tags → players → video_categories → editors → musics
 
 ## 📝 Notes
 
-- All pinned users share the password **`password`**.
+- All fixture users (pinned and random filler) share the password **`esv`**.
 - ULIDs are pinned via reflection (`PinsUlid` trait) so functional tests can reference exact rows.
 - Sluggable entities also expose a `*_SLUG` const; fetch by slug (unique, indexed) or by ULID (the API identifier).
 - Fixtures use 🧙 [Foundry](https://github.com/zenstruck/foundry) and 🤖 [Faker](https://fakerphp.github.io/).

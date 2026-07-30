@@ -7,7 +7,7 @@ understand (or not) and work with our Docker setup and GitHub workflows.
 
 ## 🧪 Fixtures
 
-- [📚 Fixtures Overview & Strategy](fixtures/index.md)
+- [📚 Fixtures Overview & Strategy](fixtures/README.md)
 
 ### 📂 Available Fixtures
 
