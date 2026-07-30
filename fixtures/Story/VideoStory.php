@@ -20,7 +20,7 @@ use App\DataFixtures\Story\Traits\PinsUlid;
 use App\Entity\User;
 use App\Entity\Video;
 use App\Entity\VideoComment;
-use App\Enum\VideoStatus;
+use App\Enum\PublicationStatus;
 use Zenstruck\Foundry\Attribute\AsFixture;
 use Zenstruck\Foundry\Story;
 
@@ -178,7 +178,7 @@ final class VideoStory extends Story
             'slug' => self::VIDEO_PERFECT_SLUG,
             'title' => 'Video perfect',
             'description' => faker()->paragraph(),
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-10 days'),
             'category' => VideoCategoryFactory::find(['name' => VideoCategoryStory::VIDEO_CATEGORY_PERFECT_NAME]),
             'publishedBy' => $admin,
@@ -209,7 +209,7 @@ final class VideoStory extends Story
             'slug' => self::VIDEO_NO_DESCRIPTION_SLUG,
             'title' => 'Video without description',
             'description' => null,
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-5 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -218,7 +218,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_DRAFT_ULID, [
             'slug' => self::VIDEO_DRAFT_SLUG,
             'title' => 'Video draft',
-            'status' => VideoStatus::DRAFT,
+            'status' => PublicationStatus::DRAFT,
             'releasedAt' => new \DateTimeImmutable('-3 days'),
             'publishedBy' => null,
             'createdBy' => $admin,
@@ -227,7 +227,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_ARCHIVED_ULID, [
             'slug' => self::VIDEO_ARCHIVED_SLUG,
             'title' => 'Video archived',
-            'status' => VideoStatus::ARCHIVED,
+            'status' => PublicationStatus::ARCHIVED,
             'releasedAt' => new \DateTimeImmutable('-30 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -236,7 +236,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_FUTURE_ULID, [
             'slug' => self::VIDEO_FUTURE_SLUG,
             'title' => 'Video future',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('+1 year'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -245,7 +245,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_NO_CATEGORY_ULID, [
             'slug' => self::VIDEO_NO_CATEGORY_SLUG,
             'title' => 'Video without category',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-4 days'),
             'category' => null,
             'publishedBy' => $admin,
@@ -255,7 +255,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_NO_PUBLISHER_ULID, [
             'slug' => self::VIDEO_NO_PUBLISHER_SLUG,
             'title' => 'Video without publisher',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-4 days'),
             'publishedBy' => null,
             'createdBy' => $admin,
@@ -265,7 +265,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_NO_RELATIONS_ULID, [
             'slug' => self::VIDEO_NO_RELATIONS_SLUG,
             'title' => 'Video without relations',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-6 days'),
             'category' => null,
             'publishedBy' => $admin,
@@ -276,7 +276,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_NO_LINKS_ULID, [
             'slug' => self::VIDEO_NO_LINKS_SLUG,
             'title' => 'Video without links',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-6 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -286,7 +286,7 @@ final class VideoStory extends Story
         $manyComments = $this->createPinned(VideoFactory::new(), self::VIDEO_MANY_COMMENTS_ULID, [
             'slug' => self::VIDEO_MANY_COMMENTS_SLUG,
             'title' => 'Video with many comments',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-1 day'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -308,7 +308,7 @@ final class VideoStory extends Story
         $deletedCommenter = $this->createPinned(VideoFactory::new(), self::VIDEO_DELETED_COMMENTER_ULID, [
             'slug' => self::VIDEO_DELETED_COMMENTER_SLUG,
             'title' => 'Video with a deleted commenter',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-4 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -324,7 +324,7 @@ final class VideoStory extends Story
             'slug' => self::VIDEO_LONG_DESCRIPTION_SLUG,
             'title' => 'Video long description',
             'description' => faker()->paragraphs(10, true),
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-2 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -333,7 +333,7 @@ final class VideoStory extends Story
         $longComment = $this->createPinned(VideoFactory::new(), self::VIDEO_LONG_COMMENT_ULID, [
             'slug' => self::VIDEO_LONG_COMMENT_SLUG,
             'title' => 'Video with a very long comment',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-1 day'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -347,7 +347,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_MAX_TITLE_ULID, [
             'slug' => self::VIDEO_MAX_TITLE_SLUG,
             'title' => substr(str_repeat('Very long video title ', 20), 0, self::TITLE_MAX_LENGTH),
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-7 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -357,7 +357,7 @@ final class VideoStory extends Story
         $directDownload = $this->createPinned(VideoFactory::new(), self::VIDEO_DIRECT_DOWNLOAD_ULID, [
             'slug' => self::VIDEO_DIRECT_DOWNLOAD_SLUG,
             'title' => 'Video with a direct download',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-8 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -369,7 +369,7 @@ final class VideoStory extends Story
             'slug' => self::VIDEO_ZERO_DURATION_SLUG,
             'title' => 'Video with zero duration',
             'duration' => 0,
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-9 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -380,7 +380,7 @@ final class VideoStory extends Story
             'slug' => self::VIDEO_MAX_DURATION_SLUG,
             'title' => 'Video with max duration',
             'duration' => self::DURATION_MAX,
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-9 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -390,7 +390,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_MAX_SLUG_ULID, [
             'slug' => substr(str_repeat('very-long-video-slug-', 20), 0, self::SLUG_MAX_LENGTH),
             'title' => 'Video max slug',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-9 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -400,7 +400,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_MANY_GAMES_ULID, [
             'slug' => self::VIDEO_MANY_GAMES_SLUG,
             'title' => 'Video with many games',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-5 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -411,7 +411,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_MANY_PLAYERS_ULID, [
             'slug' => self::VIDEO_MANY_PLAYERS_SLUG,
             'title' => 'Video with many players',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-5 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -422,7 +422,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_MANY_TAGS_ULID, [
             'slug' => self::VIDEO_MANY_TAGS_SLUG,
             'title' => 'Video with many tags',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-5 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -433,7 +433,7 @@ final class VideoStory extends Story
         $this->createPinned(VideoFactory::new(), self::VIDEO_MANY_EDITORS_ULID, [
             'slug' => self::VIDEO_MANY_EDITORS_SLUG,
             'title' => 'Video with many editors',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-5 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -444,7 +444,7 @@ final class VideoStory extends Story
         $manyLinks = $this->createPinned(VideoFactory::new(), self::VIDEO_MANY_LINKS_ULID, [
             'slug' => self::VIDEO_MANY_LINKS_SLUG,
             'title' => 'Video with many links',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-5 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -456,7 +456,7 @@ final class VideoStory extends Story
         $manyMusics = $this->createPinned(VideoFactory::new(), self::VIDEO_MANY_MUSICS_ULID, [
             'slug' => self::VIDEO_MANY_MUSICS_SLUG,
             'title' => 'Video with many musics',
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('-5 days'),
             'publishedBy' => $admin,
             'createdBy' => $admin,
@@ -475,7 +475,7 @@ final class VideoStory extends Story
             'title' => substr(str_repeat('Very long video title ', 20), 0, self::TITLE_MAX_LENGTH),
             'description' => faker()->paragraphs(10, true),
             'duration' => self::DURATION_MAX,
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'releasedAt' => new \DateTimeImmutable('+1 year'),
             'category' => VideoCategoryFactory::find(['name' => VideoCategoryStory::VIDEO_CATEGORY_PERFECT_NAME]),
             'publishedBy' => $admin,

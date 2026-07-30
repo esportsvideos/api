@@ -17,7 +17,7 @@ use App\Entity\Traits\IdentifiableTrait;
 use App\Entity\Traits\SluggableTrait;
 use App\Entity\Traits\TimestampableTrait;
 use App\Entity\Traits\UlidTrait;
-use App\Enum\NewsStatus;
+use App\Enum\PublicationStatus;
 use App\Repository\NewsRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -52,9 +52,9 @@ class News implements IdentifiableInterface, UlidableInterface, TimestampableInt
     #[Groups(['news:read'])]
     private ?string $content = null;
 
-    #[ORM\Column(type: 'string', length: 20, enumType: NewsStatus::class, options: ['default' => NewsStatus::DRAFT->value])]
+    #[ORM\Column(type: 'string', length: 20, enumType: PublicationStatus::class, options: ['default' => PublicationStatus::DRAFT->value])]
     #[Groups(['news:read'])]
-    private NewsStatus $status = NewsStatus::DRAFT;
+    private PublicationStatus $status = PublicationStatus::DRAFT;
 
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     #[Groups(['news:read'])]
@@ -107,12 +107,12 @@ class News implements IdentifiableInterface, UlidableInterface, TimestampableInt
         return $this;
     }
 
-    public function getStatus(): NewsStatus
+    public function getStatus(): PublicationStatus
     {
         return $this->status;
     }
 
-    public function setStatus(NewsStatus $status): static
+    public function setStatus(PublicationStatus $status): static
     {
         $this->status = $status;
 

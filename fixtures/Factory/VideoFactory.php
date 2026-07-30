@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\DataFixtures\Factory;
 
 use App\Entity\Video;
-use App\Enum\VideoStatus;
+use App\Enum\PublicationStatus;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**
@@ -27,7 +27,7 @@ final class VideoFactory extends PersistentObjectFactory
             'description' => self::faker()->optional()->paragraph(),
             'duration' => self::faker()->numberBetween(30, 7200),
             'releasedAt' => \DateTimeImmutable::createFromInterface(self::faker()->dateTimeBetween('-1 year')),
-            'status' => VideoStatus::PUBLISHED,
+            'status' => PublicationStatus::PUBLISHED,
             'publishedBy' => UserFactory::findAdmin(),
             'category' => VideoCategoryFactory::randomOrCreate(),
             'createdBy' => UserFactory::findAdmin(),

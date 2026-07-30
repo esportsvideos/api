@@ -17,7 +17,7 @@ use App\Entity\Traits\IdentifiableTrait;
 use App\Entity\Traits\SluggableTrait;
 use App\Entity\Traits\TimestampableTrait;
 use App\Entity\Traits\UlidTrait;
-use App\Enum\VideoStatus;
+use App\Enum\PublicationStatus;
 use App\Repository\VideoRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -67,9 +67,9 @@ class Video implements IdentifiableInterface, UlidableInterface, TimestampableIn
     #[Groups(['video:read'])]
     private ?\DateTimeImmutable $releasedAt = null;
 
-    #[ORM\Column(type: 'string', length: 20, enumType: VideoStatus::class, options: ['default' => VideoStatus::DRAFT->value])]
+    #[ORM\Column(type: 'string', length: 20, enumType: PublicationStatus::class, options: ['default' => PublicationStatus::DRAFT->value])]
     #[Groups(['video:read'])]
-    private VideoStatus $status = VideoStatus::DRAFT;
+    private PublicationStatus $status = PublicationStatus::DRAFT;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
@@ -204,12 +204,12 @@ class Video implements IdentifiableInterface, UlidableInterface, TimestampableIn
         return $this;
     }
 
-    public function getStatus(): VideoStatus
+    public function getStatus(): PublicationStatus
     {
         return $this->status;
     }
 
-    public function setStatus(VideoStatus $status): static
+    public function setStatus(PublicationStatus $status): static
     {
         $this->status = $status;
 

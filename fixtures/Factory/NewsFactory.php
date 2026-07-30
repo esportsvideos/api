@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\DataFixtures\Factory;
 
 use App\Entity\News;
-use App\Enum\NewsStatus;
+use App\Enum\PublicationStatus;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**
@@ -25,7 +25,7 @@ final class NewsFactory extends PersistentObjectFactory
         return [
             'title' => self::faker()->unique()->sentence(4),
             'content' => self::faker()->paragraphs(3, true),
-            'status' => NewsStatus::DRAFT,
+            'status' => PublicationStatus::DRAFT,
             'releasedAt' => null,
             'category' => NewsCategoryFactory::randomOrCreate(),
             'createdBy' => UserFactory::findAdmin(),
