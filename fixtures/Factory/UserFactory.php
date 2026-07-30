@@ -24,9 +24,9 @@ final class UserFactory extends PersistentObjectFactory
     {
         return [
             'email' => self::faker()->unique()->safeEmail(),
-            'nickname' => self::faker()->userName(),
+            'username' => self::faker()->userName(),
             'roles' => ['ROLE_USER'],
-            'password' => 'password',
+            'password' => '$2y$13$voIX8DcKxxfTzz5eR1Xb7OD6tYSfkc7axOa9RLV0mg1QuVWYeZ9s.',
             'firstname' => self::faker()->firstName(),
             'lastname' => self::faker()->lastName(),
             'country' => strtoupper(self::faker()->countryCode()),
